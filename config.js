@@ -19,7 +19,7 @@ export const firebaseConfig = {
 //    要跟 firestore.rules 裡填的 email 一樣
 export const ownerEmail = "";
 //    不想讓 email 出現在公開的 GitHub 上：ownerEmail 留空，改填 email 的 SHA-256 加密碼（可以請 Claude 幫你算）
-export const ownerEmailHash = "";
+export const ownerEmailHash = "af626836a171bb7121fc99eedd06ed9e27a25fb1541439d3141c5aa64ba82bad";
 
 // 3. 網站標題（可以改成你喜歡的）
 export const siteTitle = "週六西餐練習本";
