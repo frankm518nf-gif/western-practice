@@ -6,12 +6,12 @@
 //    Firebase 主控台 → 專案設定（齒輪）→ 一般 → 你的應用程式 → 網頁應用程式 → SDK 設定與配置 → 選「設定」
 //    把 firebaseConfig 大括號裡的內容整段貼過來
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDP8mlwHq-AoRSt_U0M7V0MkX87eqmL2lQ",
+  authDomain: "western-practice.firebaseapp.com",
+  projectId: "western-practice",
+  storageBucket: "western-practice.firebasestorage.app",
+  messagingSenderId: "1036967341543",
+  appId: "1:1036967341543:web:032ef98e8abcb6dfbd2142"
 };
 
 // 2. 你的 Google 帳號 email（全部小寫）
