@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// 貼到 Firebase 主控台 → Firestore Database → 規則，再按「發布」
+// 把下面的 your-email@gmail.com 換成你的 Google 帳號 email（全部小寫），要跟 config.js 的 ownerEmail 一樣
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == "your-email@gmail.com";
+    }
+
+    // 任何人都可以看（公開作品集），只有你可以新增、修改、刪除
+    match /{col}/{id} {
+      allow read: if col in ['dishes', 'sessions', 'thumbs', 'photos'];
+      allow write: if isOwner() && col in ['dishes', 'sessions', 'thumbs', 'photos'];
+    }
+  }
+}

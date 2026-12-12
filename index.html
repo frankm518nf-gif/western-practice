@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週六西餐練習本</title>
+<meta name="description" content="每週六的西餐練習紀錄：成品照片、失誤分析與進步。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plate" viewBox="0 0 400 300">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="150" r="118" stroke-width="1.6"/>
+<circle cx="200" cy="150" r="84" stroke-width="1"/>
+<path d="M50 74v34M58 74v34M66 74v34M50 108q8 14 16 0M58 116v110" stroke-width="1.6"/>
+<path d="M344 72c14 22 15 56 6 82h-8zM346 154v72" stroke-width="1.6"/>
+</g></symbol></defs></svg>
+
+<header class="top"><div class="wrap">
+  <h1 id="siteTitle">週六西餐練習本</h1>
+  <p class="en tagline" id="siteSub">Saturday Practice · Western Cuisine</p>
+  <p class="next" id="nextLine">每週六一套乙級：成品、失誤、進步。</p>
+  <nav class="nav" aria-label="分頁">
+    <a class="tab" href="#log">練習紀錄</a>
+    <a class="tab" href="#mistakes">失誤分析</a>
+    <a class="tab" href="#progress">進步</a>
+    <a class="tab" href="#gallery">作品集</a>
+    <button class="btn pri sm hid" id="addBtn" type="button">＋ 新增成品</button>
+  </nav>
+  <hr class="rule">
+</div></header>
+<p class="status wrap" id="status" role="status">正在載入…</p>
+
+<main id="vLog">
+  <div class="wrap lay" id="lay">
+    <aside class="idx" aria-label="練習日期"><h2 class="ih">練習日期</h2><div class="dl" id="dateList"></div></aside>
+    <section class="day" id="day" aria-live="polite"></section>
+  </div>
+  <section class="wrap hid" id="empty">
+    <div class="emp">
+      <div class="mc" aria-label="範例菜單卡">
+        <span class="exl">範例</span>
+        <div class="exd">12.05</div>
+        <div class="en" style="font-size:19px">Saturday, December 5</div>
+        <div class="tt" style="margin-top:10px">乙級 第 3 題組</div>
+        <div class="course"><div class="cl"><span>冷前菜<span class="en">Cold Appetizer</span></span></div><div class="mi"><b>煙燻鮭魚佐酸豆醬</b><span class="en">Smoked Salmon with Caper Sauce</span></div></div>
+        <div class="course"><div class="cl"><span>湯<span class="en">Soup</span></span></div><div class="mi"><b>法式洋蔥湯</b><span class="en">French Onion Soup</span></div></div>
+        <div class="course"><div class="cl"><span>主菜<span class="en">Main Course</span></span></div><div class="mi"><b>香煎鱸魚佐白酒奶油醬</b><span class="en">Pan-Seared Sea Bass with Beurre Blanc</span></div></div>
+        <div class="wm">這天最多的失誤<b>擺盤</b></div>
+      </div>
+      <div class="how">
+        <h2 id="empTitle">還沒有練習紀錄</h2>
+        <div id="empOwner" class="hid">
+          <ol>
+            <li><b>拍照上傳每道成品</b>失誤用第 1 點、第 2 點自己寫，網站會自動判斷是哪個部分（擺盤、火候、醬汁…）。</li>
+            <li><b>依日期整理成一頁菜單</b>每個練習日一頁，菜照冷前菜、湯、主菜、甜點排好，中英文菜名並列。</li>
+            <li><b>看失誤分析和進步</b>每一次最常失誤的部分，同一道菜不同週的照片並排比較。</li>
+          </ol>
+          <div class="airow"><button class="btn pri" id="addFirst" type="button">上傳第一道成品</button><button class="btn" id="impFirst" type="button">匯入舊紀錄（備份檔）</button></div>
+        </div>
+        <p id="empGuest" class="mut">練習紀錄更新後會出現在這裡。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="vMis" class="hid">
+  <section class="wrap fxv">
+    <div>
+      <h2 id="fxHead">失誤分析</h2>
+      <p class="mut" id="fxSub"></p>
+      <div class="chart" id="catBars"></div>
+    </div>
+    <div>
+      <h3 class="sh">每一次最多的失誤</h3>
+      <div id="sessMis"></div>
+    </div>
+  </section>
+</main>
+
+<main id="vProg" class="hid">
+  <section class="wrap pv">
+    <h2 id="pgHead">進步</h2>
+    <p class="mut" id="pgSub">練兩次以上，就看得到每次的變化。</p>
+    <div class="charts">
+      <div class="ch"><h3>平均自評</h3><p>1–5 分，越高越好，最右邊是最近一次</p><div class="cols" id="cSc"></div></div>
+      <div class="ch"><h3>總時間（分鐘）</h3><p>每個練習日整套做完的時間</p><div class="cols" id="cTime"></div></div>
+    </div>
+    <h2 class="sh" style="margin-top:44px">同一道菜的前後對照</h2>
+    <div id="cmpList"></div>
+  </section>
+</main>
+
+<main id="vGal" class="hid">
+  <section class="wrap">
+    <div class="gtools">
+      <div class="chips" id="gchips" role="group" aria-label="依類別篩選"></div>
+      <div class="gs"><input id="gq" type="search" placeholder="找菜名（中英都可以）" aria-label="找菜名"></div>
+    </div>
+    <div class="gal" id="gal"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <hr class="rule">
+  <div class="ft">
+    <span class="en" id="footName">Saturday Practice · Western Cuisine</span>
+    <span class="acts">
+      <button type="button" class="lnk" id="loginBtn">管理者登入</button>
+      <span id="ownerActs" class="hid"><span class="mut sm" id="whoami"></span><button type="button" class="lnk" id="expBtn">匯出備份</button><button type="button" class="lnk" id="impBtn">匯入備份</button><button type="button" class="lnk" id="logoutBtn">登出</button></span>
+      <input type="file" id="impFile" accept="application/json,.json" hidden>
+    </span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+<form id="f" novalidate>
+  <div class="dh"><h2 id="dTitle">新增成品</h2><button type="button" class="btn sm" id="dClose">關閉</button></div>
+  <div class="db">
+    <div>
+      <div class="phm" id="phMain"></div>
+      <div class="ths" id="phThumbs"></div>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>拍照或選照片（可以多張，也可以直接拖進來）</label>
+    </div>
+    <fieldset id="fs">
+      <div class="r2">
+        <label class="fld">日期<input type="date" id="fDate"></label>
+        <label class="fld">類別<select id="fCourse"></select></label>
+      </div>
+      <label class="fld">中文菜名<input id="fZh" placeholder="例如：香煎鱸魚佐白酒奶油醬" autocomplete="off"></label>
+      <label class="fld">英文菜單名<input id="fEn" placeholder="Pan-Seared Sea Bass with Beurre Blanc" autocomplete="off"></label>
+      <div class="r2">
+        <label class="fld">這道花了幾分鐘<input type="number" id="fMin" min="0" max="600" inputmode="numeric" placeholder="35"></label>
+        <div></div>
+      </div>
+      <div class="box"><b>這道菜的失誤</b><ol class="fxo" id="fxRows"></ol><button type="button" class="btn sm" id="fxAdd" style="justify-self:start">＋ 加一點</button><small id="fxHint">一點寫一件事，按 Enter 會自動跳到下一點。</small></div>
+      <div class="box prev hid" id="prevBox"><b id="prevHead">這道菜上次的失誤</b><ol id="prevList"></ol></div>
+      <div class="box"><b>自評（1–5）</b><div id="scores" style="display:grid;gap:6px"></div></div>
+      <label class="fld" id="goodWrap">做得好的地方<textarea id="fGood" rows="2" placeholder="醬汁濃度剛好、出餐準時…"></textarea></label>
+      <label class="fld" id="teachWrap">老師評語<textarea id="fTeach" rows="2" placeholder="老師當天說的話"></textarea></label>
+    </fieldset>
+  </div>
+  <div class="df"><button type="button" class="btn hid" id="del">刪除</button><span class="msg" id="edMsg" role="status"></span><button type="button" class="btn" id="cancel">取消</button><button type="submit" class="btn pri" id="save">儲存</button></div>
+</form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+setTimeout(function(){if(!window.__appReady){var s=document.getElementById('status');if(s)s.textContent='網站載入失敗，請檢查網路後重新整理。';}},12000);
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
