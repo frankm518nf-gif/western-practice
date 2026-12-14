@@ -399,7 +399,7 @@ async function importFile(file) {
     const ds = j.dishes.filter(d => d && IDRE.test(d.id || "") && DRE.test(d.date || ""));
     for (let i = 0; i < ds.length; i++) { flash(`匯入成品 ${i + 1}/${ds.length}…`, 60000); await setDoc(doc(db, "dishes", ds[i].id), cleanDish(ds[i], p => ok.has(p))); }
     const ss = A(j.sessions).filter(s => s && DRE.test(s.id || s.date || ""));
-    for (const s of ss) { const dt = DRE.test(s.id || "") ? s.id : s.date; await setDoc(doc(db, "sessions", dt), cleanSess({ ...s, date: dt })); }
+    for (const s of ss) { const dt = DRE.test(s.id || "") ? s.id : s.date; const o = Object.fromEntries(Object.entries(cleanSess({ ...s, date: dt })).filter(([, v]) => v !== "" && v != null)); await setDoc(doc(db, "sessions", dt), o, { merge: true }); }
     flash(`匯入完成：${ds.length} 道成品、${ok.size} 張照片`, 5000);
   } catch (e) {
     flash(e && e.message === "format" ? "這不是練習本的備份檔。" : e instanceof SyntaxError ? "檔案讀不了，確認選的是 .json 備份檔。" : "匯入失敗：" + dbErr(e), 6000);
